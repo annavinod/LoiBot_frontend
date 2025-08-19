@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoiBot | Login - Legal Document Processing</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pastel-green: #B8E6B8;
+            --pastel-purple: #D8BFD8;
+            --deep-green: #6B8E6B;
+            --deep-purple: #8A7CA8;
+            --light-green: #E8F5E8;
+            --light-purple: #F0E8F0;
+            --gradient-1: linear-gradient(135deg, #B8E6B8 0%, #D8BFD8 50%, #B8E6B8 100%);
+            --moving-gradient: linear-gradient(-45deg, #B8E6B8, #D8BFD8, #A8D8A8, #C8B8D8, #98E298, #B8A8D8);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --text-primary: #1a202c;
+            --text-secondary: #2d3748;
+            --text-light: #4a5568;
+            --shadow: 0 25px 50px rgba(107, 142, 107, 0.15);
+            --shadow-hover: 0 35px 70px rgba(138, 124, 168, 0.25);
+            --error-color: #e53e3e;
+            --success-color: #38a169;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        /* Animated Moving Background */
+        .moving-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--moving-gradient);
+            background-size: 600% 600%;
+            animation: gradientFlow 15s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, rgba(184, 230, 184, 0.8), rgba(216, 191, 216, 0.4));
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Login Container */
+        .login-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow-y: auto;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(184, 230, 184, 0.1), rgba(216, 191, 216, 0.1));
+            z-index: -1;
+        }
+
+        /* Header */
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.3rem;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Form Tabs */
+        .form-tabs {
+            display: flex;
+            background: var(--glass-bg);
+            border-radius: 50px;
+            padding: 0.5rem;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 0.7rem 1.2rem;
+            text-align: center;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+        }
+
+        .form-tab.active {
+            background: white;
+            color: var(--deep-green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: scale(1.02);
+        }
+
+        /* Form Container */
+        .form-container {
+            position: relative;
+            min-height: 400px;
+        }
+
+        .form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: 350px;
+            overflow: visible;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--pastel-green);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--deep-purple);
+            box-shadow: 0 0 20px rgba(138, 124, 168, 0.3);
+            background: white;
+            transform: scale(1.02);
+        }
+
+        .form-input.error {
+            border-color: var(--error-color);
+            box-shadow: 0 0 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .form-input.success {
+            border-color: var(--success-color);
+            box-shadow: 0 0 15px rgba(56, 161, 105, 0.3);
+        }
+
+        /* Input Icons */
+        .input-group {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .input-icon:hover {
+            color: var(--deep-purple);
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0.8rem;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn.loading {
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Additional Options */
+        .form-options {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .forgot-password {
+            color: var(--deep-purple);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--deep-green);
+            text-decoration: underline;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: var(--light-green);
+            color: var(--success-color);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--success-color);
+            margin-bottom: 1rem;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Demo Credentials */
+        .demo-credentials {
+            background: var(--light-purple);
+            padding: 0.8rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--deep-purple);
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .demo-credentials h4 {
+            color: var(--deep-purple);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .demo-credentials p {
+            color: var(--text-secondary);
+            margin: 0.1rem 0;
+        }
+
+        /* Fallback button styles - just in case */
+        button[type="submit"] {
+            display: block !important;
+            width: 100% !important;
+            padding: 15px !important;
+            background: linear-gradient(135deg, #B8E6B8, #D8BFD8) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 15px !important;
+            font-size: 16px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            margin-top: 20px !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Moving Background -->
+    <div class="moving-bg"></div>
+    
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-header">
+            <h1 class="logo">LoiBot</h1>
+            <p class="tagline">Advanced Legal Document Processing</p>
+        </div>
+
+        <!-- Demo Credentials Info -->
+        <div class="demo-credentials">
+            <h4><i class="fas fa-info-circle"></i> Demo Access</h4>
+            <p><strong>Email:</strong> demo@loibot.com</p>
+            <p><strong>Password:</strong> demo123</p>
+        </div>
+
+        <!-- Form Tabs -->
+        <div class="form-tabs">
+            <button class="form-tab active" onclick="switchTab('login')">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="form-tab" onclick="switchTab('signup')">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </button>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> <span id="successText"></span>
+        </div>
+
+        <!-- Login Form -->
+        <div class="form active" id="loginForm">
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            class="form-input" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('loginPassword', this)"></i>
+                    </div>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login to LoiBot
+                </button>
+            </form>
+
+            <div class="form-options">
+                <a href="#" class="forgot-password" onclick="showForgotPassword()">
+                    <i class="fas fa-key"></i> Forgot Password?
+                </a>
+            </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="form" id="signupForm">
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label" for="signupName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        class="form-input" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <div class="error-message" id="signupNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        class="form-input" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            class="form-input" 
+                            placeholder="Create a strong password"
+                            required
+                        >
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('signupPassword', this)"></i>
+                    </div>
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            class="form-input" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <i class="fas fa-eye input-icon" onclick="togglePassword('confirmPassword', this)"></i>
+                    </div>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="signupBtn">
+                    <i class="fas fa-user-plus"></i> Create LoiBot Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Switch between login and signup tabs
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.form-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update forms
+            document.querySelectorAll('.form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Form').classList.add('active');
+
+            // Clear messages
+            clearMessages();
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Validate email format
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Validate password strength
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        // Show error message
+        function showError(inputId, message) {
+            const input = document.getElementById(inputId);
+            const errorDiv = document.getElementById(inputId + 'Error');
+            
+            input.classList.add('error');
+            input.classList.remove('success');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        // Show success for input
+        function showSuccess(inputId) {
+            const input = document.getElementById(inputId);
+            const errorDiv = document.getElementById(inputId + 'Error');
+            
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorDiv.classList.remove('show');
+        }
+
+        // Clear all messages
+        function clearMessages() {
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error', 'success');
+            });
+            document.getElementById('successMessage').classList.remove('show');
+        }
+
+        // Show success message
+        function showSuccessMessage(message) {
+            document.getElementById('successText').textContent = message;
+            document.getElementById('successMessage').classList.add('show');
+        }
+
+        // Handle login form submission
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('loginBtn');
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Clear previous messages
+            clearMessages();
+            
+            let isValid = true;
+            
+            // Validate email
+            if (!email) {
+                showError('loginEmail', 'Email is required');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('loginEmail', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                showSuccess('loginEmail');
+            }
+            
+            // Validate password
+            if (!password) {
+                showError('loginPassword', 'Password is required');
+                isValid = false;
+            } else {
+                showSuccess('loginPassword');
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            try {
+                // Simulate API call
+                await delay(2000);
+                
+                // For demo - allow any credentials
+                showSuccessMessage('Login successful! Redirecting to LoiBot...');
+                
+                // Store login state
+                localStorage.setItem('loibot_user', JSON.stringify({
+                    email: email,
+                    name: email === 'demo@loibot.com' ? 'Demo User' : 'User',
+                    loginTime: new Date().toISOString()
+                }));
+                
+                // Redirect to home page after delay
+                setTimeout(() => {
+                    console.log('Redirecting to home page...');
+                    window.location.replace('index.html');
+                }, 1500);
+                
+            } catch (error) {
+                showError('loginPassword', 'Login failed. Please try again.');
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Handle signup form submission
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('signupBtn');
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Clear previous messages
+            clearMessages();
+            
+            let isValid = true;
+            
+            // Validate name
+            if (!name.trim()) {
+                showError('signupName', 'Full name is required');
+                isValid = false;
+            } else if (name.trim().length < 2) {
+                showError('signupName', 'Name must be at least 2 characters');
+                isValid = false;
+            } else {
+                showSuccess('signupName');
+            }
+            
+            // Validate email
+            if (!email) {
+                showError('signupEmail', 'Email is required');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('signupEmail', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                showSuccess('signupEmail');
+            }
+            
+            // Validate password
+            if (!password) {
+                showError('signupPassword', 'Password is required');
+                isValid = false;
+            } else if (!validatePassword(password)) {
+                showError('signupPassword', 'Password must be at least 6 characters');
+                isValid = false;
+            } else {
+                showSuccess('signupPassword');
+            }
+            
+            // Validate confirm password
+            if (!confirmPassword) {
+                showError('confirmPassword', 'Please confirm your password');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('confirmPassword', 'Passwords do not match');
+                isValid = false;
+            } else {
+                showSuccess('confirmPassword');
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            try {
+                // Simulate API call
+                await delay(2500);
+                
+                showSuccessMessage('Account created successfully! Redirecting to LoiBot...');
+                
+                // Store user data
+                localStorage.setItem('loibot_user', JSON.stringify({
+                    email: email,
+                    name: name.trim(),
+                    loginTime: new Date().toISOString()
+                }));
+                
+                // Redirect to home page after delay
+                setTimeout(() => {
+                    console.log('Redirecting to home page...');
+                    window.location.replace('index.html');
+                }, 1500);
+                
+            } catch (error) {
+                showError('signupEmail', 'Account creation failed. Please try again.');
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Show forgot password (placeholder)
+        function showForgotPassword() {
+            alert('Forgot password functionality would be implemented here.\n\nFor demo purposes, use:\nEmail: demo@loibot.com\nPassword: demo123');
+        }
+
+        // Debug function to check current state
+        function debugCurrentState() {
+            console.log('=== DEBUG INFO ===');
+            console.log('Current URL:', window.location.href);
+            console.log('Current pathname:', window.location.pathname);
+            console.log('Stored user data:', localStorage.getItem('loibot_user'));
+            console.log('Login button exists:', !!document.getElementById('loginBtn'));
+            console.log('Signup button exists:', !!document.getElementById('signupBtn'));
+            console.log('==================');
+        }
+
+        // Test button function
+        function testButton() {
+            alert('✅ Login page is working correctly!\n\nNow try:\n1. Fill in the demo credentials\n2. Click the Login button below the form');
+            debugCurrentState();
+        }
+
+        // Utility function for delays
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+        });
+    </script>
+</body>
+</html>
